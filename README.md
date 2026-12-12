@@ -2,7 +2,7 @@
 
 Two-site enterprise network lab in Cisco Packet Tracer: VLANs, inter-VLAN routing, DHCP, DNS, OSPF, NAT, and ACLs, built and documented phase by phase.
 
-**Status:** In progress (Phases 1 and 2 complete, Phase 3 in progress)
+**Status:** In progress (Phases 1,2, and 3 complete, Phase 4 (OSPF) in progress)
 
 ---
 

@@ -87,7 +87,7 @@ interface gi0/0.10
 
 **Verification:** pings between all three VLANs succeed.
 
-![show vlan brief](screenshots/phase1-show-vlan-brief.png)
+<img width="693" height="407" alt="show-vlan-brief" src="https://github.com/user-attachments/assets/b71b6509-b88f-464a-8236-87babacf898e" />
 
 ---
 
@@ -111,8 +111,8 @@ ip dhcp pool STAFF
 
 **Verification:** PCs receive addresses from .21 upward, and `ping www.company.local` replies.
 
-![show ip dhcp binding](screenshots/phase2-show-ip-dhcp-binding.png)
-![ipconfig on PC-Staff](screenshots/phase2-ipconfig.png)
+<img width="1297" height="533" alt="show-ip-dhcp-binding" src="https://github.com/user-attachments/assets/0ca6fbe3-97f8-4f22-80a2-2b4d0d97fae3" />
+<img width="483" height="446" alt="image" src="https://github.com/user-attachments/assets/215ac7ce-c49d-47b8-a15d-95317312014b" />
 
 ---
 
@@ -135,9 +135,9 @@ interface gi0/1
 
 **Verification:** routers ping each other over the WAN, and PC-Branch gets a DHCP address. Ping from PC-Branch to HQ fails, as expected.
 
-![HQ-R1 show ip interface brief](screenshots/phase3-hq-show-ip-int-brief.png)
-![Branch-R1 show ip interface brief](screenshots/phase3-branch-show-ip-int-brief.png)
-![ipconfig on PC-Branch](screenshots/phase3-pc-branch-ipconfig.png)
+<img width="573" height="308" alt="image" src="https://github.com/user-attachments/assets/7c0dbd7b-eff2-4dea-bbd2-dc6789723a50" />
+<img width="526" height="250" alt="image" src="https://github.com/user-attachments/assets/5d1d3bff-ccd2-41f1-9e9e-c43a1d520aab" />
+<img width="475" height="354" alt="image" src="https://github.com/user-attachments/assets/9b0ee498-56bd-4965-a760-6fcb6b5536b3" />
 
 ---
 

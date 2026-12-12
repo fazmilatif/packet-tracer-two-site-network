@@ -53,7 +53,7 @@ A small company with a headquarters (HQ) and a branch office, connected over a W
 |---|---|---|
 | 1 | HQ and VLANs | Done |
 | 2 | DHCP and DNS | Done |
-| 3 | Branch site and WAN link | In progress |
+| 3 | Branch site and WAN link | Done |
 | 4 | OSPF | Planned |
 | 5 | NAT and internet | Planned |
 | 6 | ACL | Planned |

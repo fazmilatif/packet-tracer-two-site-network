@@ -143,7 +143,29 @@ interface gi0/1
 
 ### Phase 4: OSPF
 
-*Planned.*
+**Goal:** Let HQ and branch learn each other's networks automatically, so devices at both sites can reach each other.
+
+**What i built**
+-OSPF process 1 in area 0 on HQ-R1 (router-id 1.1.1.1) and Branch-R1 (router-id 2.2.2.2)
+-Advertised the HQ VLAN networks, the branch network, and the WAN link
+-Set LAN-facing interfaces as passive so OSPF only talks over the WAN link
+
+**Key commands**
+```
+router ospf 1
+ router-id 1.1.1.1
+ network 192.168.10.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ passive-interface gi0/0.10
+```
+
+**Verification:** `show ip ospf neighbor` on HQ-R1 shows Branch-R1 in FULL state, and `show ip route` on Branch-R1 lists the three HQ networks as OSPF routes. HQ-R1 pings the branch gateway (192.168.40.1), and PC-Branch pings PC-Staff (192.168.10.21) across the WAN link.
+
+![HQ-R1 show ip ospf neighbor]
+<img width="602" height="75" alt="image" src="https://github.com/user-attachments/assets/0e7e3342-d453-4537-af3d-5720696613fc" />
+
+![HQ-R1 show ip route]
+<img width="565" height="327" alt="image" src="https://github.com/user-attachments/assets/c75bf953-e778-4e43-a86e-452efd51b25d" />
 
 ### Phase 5: NAT and internet
 
@@ -161,7 +183,7 @@ Record every real problem you hit, and how you found and fixed it.
 
 | Phase | Problem | Cause | Fix |
 |---|---|---|---|
-| | | | |
+| 4 | `show ip route` on HQ-R1 showed no OSPF route to the branch, though pings worked | Not determined. Neighbor, database, and pings confirmed OSPF was working | Verified with ping and `show ip ospf neighbor` instead |
 
 ## What I Learned
 

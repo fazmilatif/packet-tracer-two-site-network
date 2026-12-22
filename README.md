@@ -161,10 +161,10 @@ router ospf 1
 
 **Verification:** `show ip ospf neighbor` on HQ-R1 shows Branch-R1 in FULL state, and `show ip route` on Branch-R1 lists the three HQ networks as OSPF routes. HQ-R1 pings the branch gateway (192.168.40.1), and PC-Branch pings PC-Staff (192.168.10.21) across the WAN link.
 
-![HQ-R1 show ip ospf neighbor]
+**HQ-R1 show ip ospf neighbor**
 <img width="602" height="75" alt="image" src="https://github.com/user-attachments/assets/0e7e3342-d453-4537-af3d-5720696613fc" />
 
-![HQ-R1 show ip route]
+**HQ-R1 show ip route**
 <img width="565" height="327" alt="image" src="https://github.com/user-attachments/assets/c75bf953-e778-4e43-a86e-452efd51b25d" />
 
 ### Phase 5: NAT and internet

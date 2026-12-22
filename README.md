@@ -181,8 +181,6 @@ router ospf 1
 
 ## Problems and Fixes
 
-Record every real problem you hit, and how you found and fixed it.
-
 | Phase | Problem | Cause | Fix |
 |---|---|---|---|
 | 4 | `show ip route` on HQ-R1 showed no OSPF route to the branch, though pings worked | Not determined. Neighbor, database, and pings confirmed OSPF was working | Verified with ping and `show ip ospf neighbor` instead |

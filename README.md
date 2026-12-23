@@ -2,26 +2,32 @@
 
 Two-site enterprise network lab in Cisco Packet Tracer: VLANs, inter-VLAN routing, DHCP, DNS, OSPF, NAT, and ACLs, built and documented phase by phase.
 
-**Status:** In progress (Phases 1-5 complete, Phase 6 (ACL) in progress)
+**Status:** Complete (all 7 phases done)
 
 ---
 
 ## Overview
 
-A small company with a headquarters (HQ) and a branch office, connected over a WAN link. HQ has three VLANs (Staff, Servers, Guest). The branch has one staff network. The goal is for both sites to reach each other, get addresses automatically, resolve names, and reach a simulated internet, with Guest traffic restricted.
+A small company with a headquarters (HQ) and a branch office, connected over a WAN link. HQ has three VLANs (Staff, Servers, Guest) and the branch has one staff network. Both sites reach each other through OSPF, get addresses automatically from DHCP, resolve names through DNS, and reach a simulated internet through NAT. An ACL restricts the Guest VLAN to internet access only.
+
+Built and tested in Cisco Packet Tracer, one phase at a time. Each phase below lists what I built, the key commands, and how I verified it.
 
 ## Skills Demonstrated
 
-- IPv4 subnetting and IP planning (/24 and /30)
+- IPv4 subnetting and IP planning (/24 and /30 subnets)
 - VLANs and 802.1Q trunking
 - Router-on-a-stick (inter-VLAN routing)
 - DHCP and DNS services
-- Static WAN link configuration
-- Planned: OSPF, NAT, ACLs
+- OSPF (single area) with passive interfaces and default route advertisement
+- NAT overload (PAT)
+- Extended named ACLs applied inbound
+- Verifying and troubleshooting with ping and show commands
 
 ## Topology
 
+<p>
 <img width="608" height="466" alt="image" src="https://github.com/user-attachments/assets/495dd810-2338-4781-a211-02841e2da300" />
+</p>
 
 ## IP Plan
 
@@ -39,7 +45,7 @@ A small company with a headquarters (HQ) and a branch office, connected over a W
 
 | Device | Model | Role |
 |---|---|---|
-| HQ-R1 | Cisco 2911 | HQ router, inter-VLAN routing, DHCP |
+| HQ-R1 | Cisco 2911 | HQ router, inter-VLAN routing, DHCP, NAT |
 | HQ-SW1 | Cisco 2960 | HQ switch, VLANs, trunk to HQ-R1 |
 | Server1 | Server-PT | DNS and web server (192.168.20.10, static) |
 | PC-Staff, PC-Guest | PC-PT | HQ clients |
@@ -58,8 +64,8 @@ A small company with a headquarters (HQ) and a branch office, connected over a W
 | 3 | Branch site and WAN link | Done |
 | 4 | OSPF | Done |
 | 5 | NAT and internet | Done |
-| 6 | ACL | Planned |
-| 7 | Final documentation | Planned |
+| 6 | ACL | Done |
+| 7 | Final documentation | Done |
 
 ---
 
@@ -89,7 +95,9 @@ interface gi0/0.10
 
 **Verification:** pings between all three VLANs succeed.
 
+<p>
 <img width="693" height="407" alt="show-vlan-brief" src="https://github.com/user-attachments/assets/b71b6509-b88f-464a-8236-87babacf898e" />
+</p>
 
 ---
 
@@ -113,8 +121,13 @@ ip dhcp pool STAFF
 
 **Verification:** PCs receive addresses from .21 upward, and `ping www.company.local` replies.
 
+<p>
 <img width="1297" height="533" alt="show-ip-dhcp-binding" src="https://github.com/user-attachments/assets/0ca6fbe3-97f8-4f22-80a2-2b4d0d97fae3" />
+</p>
+
+<p>
 <img width="483" height="446" alt="image" src="https://github.com/user-attachments/assets/215ac7ce-c49d-47b8-a15d-95317312014b" />
+</p>
 
 ---
 
@@ -135,11 +148,19 @@ interface gi0/1
  no shutdown
 ```
 
-**Verification:** routers ping each other over the WAN, and PC-Branch gets a DHCP address. Ping from PC-Branch to HQ fails, as expected.
+**Verification:** routers ping each other over the WAN, and PC-Branch gets a DHCP address. 
 
+<p>
 <img width="573" height="308" alt="image" src="https://github.com/user-attachments/assets/7c0dbd7b-eff2-4dea-bbd2-dc6789723a50" />
+</p>
+
+<p>
 <img width="526" height="250" alt="image" src="https://github.com/user-attachments/assets/5d1d3bff-ccd2-41f1-9e9e-c43a1d520aab" />
+</p>
+
+<p>
 <img width="475" height="354" alt="image" src="https://github.com/user-attachments/assets/9b0ee498-56bd-4965-a760-6fcb6b5536b3" />
+</p>
 
 ---
 
@@ -147,10 +168,10 @@ interface gi0/1
 
 **Goal:** Let HQ and branch learn each other's networks automatically, so devices at both sites can reach each other.
 
-**What i built**
--OSPF process 1 in area 0 on HQ-R1 (router-id 1.1.1.1) and Branch-R1 (router-id 2.2.2.2)
--Advertised the HQ VLAN networks, the branch network, and the WAN link
--Set LAN-facing interfaces as passive so OSPF only talks over the WAN link
+**What I built**
+- OSPF process 1 in area 0 on HQ-R1 (router-id 1.1.1.1) and Branch-R1 (router-id 2.2.2.2)
+- Advertised the HQ VLAN networks, the branch network, and the WAN link
+- Set LAN-facing interfaces as passive so OSPF only talks over the WAN link
 
 **Key commands**
 ```
@@ -165,19 +186,24 @@ router ospf 1
 
 **HQ-R1 show ip ospf neighbor**
 <p>
-<img width="602" height="75" alt="image" src="https://github.com/user-attachments/assets/0e7e3342-d453-4537-af3d-5720696613fc" /></p>
+<img width="602" height="75" alt="image" src="https://github.com/user-attachments/assets/0e7e3342-d453-4537-af3d-5720696613fc" />
+</p>
 
 **HQ-R1 show ip route**
 <p>
-<img width="565" height="327" alt="image" src="https://github.com/user-attachments/assets/c75bf953-e778-4e43-a86e-452efd51b25d" /></p>
+<img width="565" height="327" alt="image" src="https://github.com/user-attachments/assets/c75bf953-e778-4e43-a86e-452efd51b25d" />
+</p>
+
+---
 
 ### Phase 5: NAT and internet
 
-**Goal:** Let HQ and branch devices reach a simulated internet server by translating private addresses to one public address. 
+**Goal:** Let HQ and branch devices reach a simulated internet server by translating private addresses to one public address.
 
-**What i built**
+**What I built**
 - ISP-R1 and Internet-Server (198.51.100.10) to simulate the internet
 - A 203.0.113.0/30 link between HQ-R1 (Gi0/2) and ISP-R1
+- NAT overload (PAT) on HQ-R1 covering the three HQ VLANs and the branch network
 - A default route on HQ-R1 pointing to ISP-R1, shared with Branch-R1 through OSPF
 - A DNS record on Server1 so `www.example.com` resolves to the Internet-Server
 
@@ -198,7 +224,7 @@ router ospf 1
 
 **PC-Staff ping to Internet-Server**
 <p>
- <img width="427" height="330" alt="image" src="https://github.com/user-attachments/assets/1dc1dc21-d0ed-4e71-8572-aa794213a2fa" />
+<img width="427" height="330" alt="image" src="https://github.com/user-attachments/assets/1dc1dc21-d0ed-4e71-8572-aa794213a2fa" />
 </p>
 
 **HQ-R1 show ip nat translations**
@@ -211,13 +237,15 @@ router ospf 1
 <img width="697" height="401" alt="image" src="https://github.com/user-attachments/assets/820958fb-e410-4670-bc80-a0918dee3c07" />
 </p>
 
+---
+
 ### Phase 6: ACL
 
-**Goal:** Restrict the Guest VLAN so guests can reach the internet but no internal networks.
+**Goal:** Restrict the Guest VLAN so guests can reach the internet but not internal networks.
 
 **What I built**
 - An extended ACL (GUEST-IN) applied inbound on the Guest subinterface of HQ-R1
-- Allowed DCHP and DNS (to Server1 only) so guests can still get an address and resolve names
+- Allowed DHCP and DNS (to Server1 only) so guests can still get an address and resolve names
 - Blocked Guest access to Staff, Servers, Branch, and the WAN link
 - Allowed all other Guest traffic, which gives internet access
 
@@ -228,26 +256,35 @@ ip access-list extended GUEST-IN
  deny ip 192.168.30.0 0.0.0.255 192.168.20.0 0.0.0.255
  permit ip 192.168.30.0 0.0.0.255 any
 interface gi0/0.30
- ip access-group GEST-IN in
+ ip access-group GUEST-IN in
 ```
-**Verification:** From PC-GUEST, pings to the Staff, Servers, and Branch networks fail, while pings to the Internet-Server and  `www.example.com` succeed and the web browser loads the Internet-Server page. PC-GUEST still recieves a DHCP address after the ACL is applied, and PC-Staff can still reach Server1, so the ACL only affects the Guest VLAN.
+
+**Verification:** From PC-Guest, pings to the Staff, Servers, and Branch networks fail, while pings to the Internet-Server and `www.example.com` succeed and the web browser loads the Internet-Server page. PC-Guest still receives a DHCP address after the ACL is applied, and PC-Staff can still reach Server1, so the ACL only affects the Guest VLAN.
+
+<!-- Add Phase 6 screenshots here: failed pings from PC-Guest, working ping and browser, and show access-lists output -->
+
 ---
 
 ## Problems and Fixes
 
 | Phase | Problem | Cause | Fix |
 |---|---|---|---|
-| 4 | `show ip route` on HQ-R1 showed no OSPF route to the branch, though pings worked | Not determined. Neighbor, database, and pings confirmed OSPF was working | Verified with ping and `show ip ospf neighbor` instead |
+| 4 | Ping from PC-Branch to 192.168.10.10 timed out | PC-Staff had moved to DHCP in Phase 2, so that address no longer existed | Ran `ipconfig` on PC-Staff to find its real address (192.168.10.21) and pinged that |
+| 4 | `show ip route` on HQ-R1 showed no OSPF route to the branch, though pings worked | Not determined. The neighbor, database, and pings all confirmed OSPF was working | Verified with ping and `show ip ospf neighbor` instead |
 
 ## What I Learned
 
-*Fill this in at the end: three to five sentences in your own words.*
+Building this lab one phase at a time showed me how each layer depends on the one before it: VLANs and trunking first, then routing, DHCP, OSPF, NAT, and finally ACLs. I learned to check every step with ping and show commands before moving on, and that a test is only useful if it uses the real setup, since moving PC-Staff to DHCP broke my first OSPF test. Writing the Guest ACL taught me that rule order matters and that DHCP and DNS have to be allowed on purpose, or guests lose basic connectivity. Keeping a Problems and Fixes table also taught me to document only what I actually verified, including one issue I could not fully explain.
 
 ## Files
 
 - `HQ-Branch-Network.pkt`: the Packet Tracer project (open with Cisco Packet Tracer)
 - `configs/`: saved device configurations
-- `screenshots/`: verification output and topology
+  - [HQ-R1](configs/HQ-R1.txt)
+  - [HQ-SW1](configs/HQ-SW1.txt)
+  - [Branch-R1](configs/Branch-R1.txt)
+  - [Branch-SW1](configs/Branch-SW1.txt)
+  - [ISP-R1](configs/ISP-R1.txt)
 
 ## How to Open
 

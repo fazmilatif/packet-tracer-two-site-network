@@ -2,7 +2,7 @@
 
 Two-site enterprise network lab in Cisco Packet Tracer: VLANs, inter-VLAN routing, DHCP, DNS, OSPF, NAT, and ACLs, built and documented phase by phase.
 
-**Status:** In progress (Phases 1,2, and 3 complete, Phase 4 (OSPF) in progress)
+**Status:** In progress (Phases 1-5 complete, Phase 6 (ACL) in progress)
 
 ---
 
@@ -21,9 +21,7 @@ A small company with a headquarters (HQ) and a branch office, connected over a W
 
 ## Topology
 
-![Network topology](screenshots/topology.png)
-
-*Add the final topology screenshot from Packet Tracer here.*
+<img width="598" height="465" alt="image" src="https://github.com/user-attachments/assets/81772cd7-422e-450a-a786-51aabcba3986" />
 
 ## IP Plan
 
@@ -34,6 +32,8 @@ A small company with a headquarters (HQ) and a branch office, connected over a W
 | VLAN 30 Guest | 192.168.30.0/24 | 192.168.30.1 |
 | Branch Staff | 192.168.40.0/24 | 192.168.40.1 |
 | HQ to Branch WAN | 10.0.0.0/30 | HQ-R1 .1, Branch-R1 .2 |
+| HQ to ISP link | 203.0.113.0/30 | HQ-R1 .1, ISP-R1 .2 |
+| Internet server network | 198.51.100.0/24 | 198.51.100.1 |
 
 ## Devices
 
@@ -46,6 +46,8 @@ A small company with a headquarters (HQ) and a branch office, connected over a W
 | Branch-R1 | Cisco 2911 | Branch router, DHCP |
 | Branch-SW1 | Cisco 2960 | Branch switch |
 | PC-Branch | PC-PT | Branch client |
+| ISP-R1 | Cisco 2911 | Simulated ISP router |
+| Internet-Server | Server-PT | Simulated internet web server (198.51.100.10, static) |
 
 ## Phases
 
@@ -54,8 +56,8 @@ A small company with a headquarters (HQ) and a branch office, connected over a W
 | 1 | HQ and VLANs | Done |
 | 2 | DHCP and DNS | Done |
 | 3 | Branch site and WAN link | Done |
-| 4 | OSPF | Planned |
-| 5 | NAT and internet | Planned |
+| 4 | OSPF | Done |
+| 5 | NAT and internet | Done |
 | 6 | ACL | Planned |
 | 7 | Final documentation | Planned |
 
@@ -171,7 +173,43 @@ router ospf 1
 
 ### Phase 5: NAT and internet
 
-*Planned.*
+**Goal:** Let HQ and branch devices reach a simulated internet server by translating private addresses to one public address. 
+
+**What i built**
+- ISP-R1 and Internet-Server (198.51.100.10) to simulate the internet
+- A 203.0.113.0/30 link between HQ-R1 (Gi0/2) and ISP-R1
+- A default route on HQ-R1 pointing to ISP-R1, shared with Branch-R1 through OSPF
+- A DNS record on Server1 so `www.example.com` resolves to the Internet-Server
+
+**Key commands**
+```
+interface gi0/2
+ ip address 203.0.113.1 255.255.255.252
+ ip nat outside
+interface gi0/0.10
+ ip nat inside
+ip nat inside source list NAT-ADDRESSES interface gi0/2 overload
+ip route 0.0.0.0 0.0.0.0 203.0.113.2
+router ospf 1
+ default-information originate
+```
+
+**Verification:** PC-Staff and PC-Branch can ping the Internet-Server (198.51.100.10), `ping www.example.com` resolves and replies, and the web browser loads the Internet-Server page. `show ip nat translations` on HQ-R1 lists the PCs' private addresses translated to 203.0.113.1.
+
+**PC-Staff ping to Internet-Server**
+<p>
+ <img width="427" height="330" alt="image" src="https://github.com/user-attachments/assets/1dc1dc21-d0ed-4e71-8572-aa794213a2fa" />
+</p>
+
+**HQ-R1 show ip nat translations**
+<p>
+<img width="561" height="87" alt="image" src="https://github.com/user-attachments/assets/c318c7e6-7fe6-4adb-b8f2-912d1cdabcf5" />
+</p>
+
+**Web browser reaching the Internet-Server**
+<p>
+<img width="697" height="401" alt="image" src="https://github.com/user-attachments/assets/820958fb-e410-4670-bc80-a0918dee3c07" />
+</p>
 
 ### Phase 6: ACL
 

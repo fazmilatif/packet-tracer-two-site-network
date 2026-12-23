@@ -21,7 +21,7 @@ A small company with a headquarters (HQ) and a branch office, connected over a W
 
 ## Topology
 
-<img width="598" height="465" alt="image" src="https://github.com/user-attachments/assets/81772cd7-422e-450a-a786-51aabcba3986" />
+<img width="608" height="466" alt="image" src="https://github.com/user-attachments/assets/495dd810-2338-4781-a211-02841e2da300" />
 
 ## IP Plan
 
@@ -213,8 +213,24 @@ router ospf 1
 
 ### Phase 6: ACL
 
-*Planned.*
+**Goal:** Restrict the Guest VLAN so guests can reach the internet but no internal networks.
 
+**What I built**
+- An extended ACL (GUEST-IN) applied inbound on the Guest subinterface of HQ-R1
+- Allowed DCHP and DNS (to Server1 only) so guests can still get an address and resolve names
+- Blocked Guest access to Staff, Servers, Branch, and the WAN link
+- Allowed all other Guest traffic, which gives internet access
+
+**Key commands**
+```
+ip access-list extended GUEST-IN
+ permit udp 192.168.30.0 0.0.0.255 host 192.168.20.10 eq 53
+ deny ip 192.168.30.0 0.0.0.255 192.168.20.0 0.0.0.255
+ permit ip 192.168.30.0 0.0.0.255 any
+interface gi0/0.30
+ ip access-group GEST-IN in
+```
+**Verification:** From PC-GUEST, pings to the Staff, Servers, and Branch networks fail, while pings to the Internet-Server and  `www.example.com` succeed and the web browser loads the Internet-Server page. PC-GUEST still recieves a DHCP address after the ACL is applied, and PC-Staff can still reach Server1, so the ACL only affects the Guest VLAN.
 ---
 
 ## Problems and Fixes

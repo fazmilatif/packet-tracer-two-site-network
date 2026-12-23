@@ -261,8 +261,6 @@ interface gi0/0.30
 
 **Verification:** From PC-Guest, pings to the Staff, Servers, and Branch networks fail, while pings to the Internet-Server and `www.example.com` succeed and the web browser loads the Internet-Server page. PC-Guest still receives a DHCP address after the ACL is applied, and PC-Staff can still reach Server1, so the ACL only affects the Guest VLAN.
 
-<!-- Add Phase 6 screenshots here: failed pings from PC-Guest, working ping and browser, and show access-lists output -->
-
 ---
 
 ## Problems and Fixes

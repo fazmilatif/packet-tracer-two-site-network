@@ -276,16 +276,6 @@ interface gi0/0.30
 
 Building this lab one phase at a time showed me how each layer depends on the one before it: VLANs and trunking first, then routing, DHCP, OSPF, NAT, and finally ACLs. I learned to check every step with ping and show commands before moving on, and that a test is only useful if it uses the real setup, since moving PC-Staff to DHCP broke my first OSPF test. Writing the Guest ACL taught me that rule order matters and that DHCP and DNS have to be allowed on purpose, or guests lose basic connectivity. Keeping a Problems and Fixes table also taught me to document only what I actually verified, including one issue I could not fully explain.
 
-## Files
-
-- `HQ-Branch-Network.pkt`: 
-- `configs/`: saved device configurations
-  - [HQ-R1.txt](https://github.com/user-attachments/files/36748378/HQ-R1.txt)
-  - [HQ-SW1.txt](https://github.com/user-attachments/files/36748437/HQ-SW1.txt)
-  - [Branch-R1.txt](https://github.com/user-attachments/files/36748456/Branch-R1.txt)
-  - [Branch-SW1.txt](https://github.com/user-attachments/files/36748469/Branch-SW1.txt)
-  - [ISP-R1.txt](https://github.com/user-attachments/files/36748474/ISP-R1.txt)
-
 ## How to Open
 
 1. Install Cisco Packet Tracer (free from Cisco Networking Academy).

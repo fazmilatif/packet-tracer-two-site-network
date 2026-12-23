@@ -280,7 +280,7 @@ Building this lab one phase at a time showed me how each layer depends on the on
 
 - `HQ-Branch-Network.pkt`: the Packet Tracer project (open with Cisco Packet Tracer)
 - `configs/`: saved device configurations
-  - [HQ-R1](configs/HQ-R1.txt)
+  - [HQ-R1][HQ-R1.txt](https://github.com/user-attachments/files/36748378/HQ-R1.txt)
   - [HQ-SW1](configs/HQ-SW1.txt)
   - [Branch-R1](configs/Branch-R1.txt)
   - [Branch-SW1](configs/Branch-SW1.txt)
